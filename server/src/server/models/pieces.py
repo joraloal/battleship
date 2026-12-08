@@ -35,7 +35,7 @@ class Pieces:
         return all(self.touched)
 
     def set_touched(self, index:int) -> None:
-        """Set the list touhced to update the boat
+        """Set the list touched to update the boat
         """
         if 0 <= index <= len(self._touched):
             self._touched[index] = True
