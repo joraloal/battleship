@@ -1,4 +1,4 @@
-from .decorateur import ensure
+from .decorator import ensure
 
 class Pieces:
     """Boat pieces with their size.
@@ -27,7 +27,7 @@ class Pieces:
         self._touched = new_touched
 
     def is_dead(self) -> bool:
-        """Check if the boat is completly touched or not.
+        """Check if the boat is completely touched or not.
 
         Returns:
             bool: True if no more touch needed.
