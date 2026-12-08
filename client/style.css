@@ -1,0 +1,128 @@
+:root {
+  --square-size: 40px;
+  --color-back: #4f8cff;
+  --color-line: rgba(0, 0, 0, 0.35);
+  --color-border: #222;
+  --space-button: 12px;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 40px 20px;
+
+  background-color: #f1f3f6;
+  font-family: Arial, sans-serif;
+}
+
+
+.conteneur {
+  width: 100%;
+  max-width: 500px;
+}
+
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 25px;
+
+  color: #222;
+  font-size: 28px;
+  text-align: center;
+}
+
+
+.ships-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-button);
+}
+
+
+.ship-button {
+
+  --width: 3;
+  --height: 1;
+
+  width: calc(var(--width) * var(--square-size));
+  height: calc(var(--height) * var(--square-size));
+
+  padding: 0;
+
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+
+  background-color: var(--color-back);
+
+
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(var(--square-size) - 1px),
+      var(--color-line) calc(var(--square-size) - 1px),
+      var(--color-line) var(--square-size)
+    ),
+
+
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--square-size) - 1px),
+      var(--color-line) calc(var(--square-size) - 1px),
+      var(--color-line) var(--square-size)
+    );
+
+  background-size:
+    var(--square-size) var(--square-size),
+    var(--square-size) var(--square-size);
+
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    filter 0.2s ease,
+    transform 0.1s ease;
+}
+
+
+.ship-button:hover {
+  filter: brightness(1.15);
+}
+
+.ship-button:active {
+  transform: scale(0.97);
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 500px) {
+  :root {
+    --square-size: 32px;
+  }
+
+  body {
+    padding: 25px 15px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .ship-button {
+    font-size: 13px;
+  }
+}
