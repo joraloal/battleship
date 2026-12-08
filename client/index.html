@@ -1,55 +1,37 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>battle ship</title>
-
+  <title>Battleship</title>
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="./script.js" defer></script>
+  <script type="module" src="./script.js"></script>
 </head>
 <body>
+  <main class="container">
+    <h1>Battleship</h1>
+    <p id="status" class="status">Connecting…</p>
 
-  <main class="ship-box">
-    <h1>ships' available</h1>
+    <section id="placement" class="placement hidden">
+      <h2>Available ships</h2>
+      <p class="hint">Select a ship, then click a cell of your board. Press <kbd>R</kbd> or the button to rotate.</p>
+      <div id="ships-buttons" class="ships-buttons"></div>
+      <div class="actions">
+        <button id="rotate-button" class="action-button">Rotate: horizontal</button>
+        <button id="random-button" class="action-button">Random placement</button>
+      </div>
+    </section>
 
-    <div id="shipsbuttons" class="ships-buttons">
-
-      <button
-        id="ship3x1"
-        class="ship-button"
-        style="--width: 3; --height: 1;"
-      >
-        ship 3 X 1
-      </button>
-
-      <button
-        id="ship5x1"
-        class="ship-button"
-        style="--width: 5; --height: 1;"
-      >
-        ship 5 X 1
-      </button>
-
-      <button
-        id="ship2x2"
-        class="ship-button"
-        style="--width: 2; --height: 2;"
-      >
-        ship 2 X 2
-      </button>
-
-      <button
-        id="ship6x1"
-        class="ship-button"
-        style="--width: 6; --height: 1;"
-      >
-        ship 6 X 1
-      </button>
-
+    <div class="boards">
+      <section>
+        <h2>My fleet</h2>
+        <div id="my-board" class="board"></div>
+      </section>
+      <section>
+        <h2>Enemy</h2>
+        <div id="enemy-board" class="board"></div>
+      </section>
     </div>
-    <div><canvas id="grid">tempgrid</canvas></div>
   </main>
-
 </body>
 </html>
