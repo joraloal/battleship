@@ -48,6 +48,25 @@ async def disconnect(sid) :
     del players[sid]
     print(f"User with id {sid} disconnected.")
 
+players = {}
+board_player1 = []
+board_player2 = []
+
+async def get_board(sid):
+    pass
+
+async def check_board(data:dict, board:list)->bool:
+    pass
+
+@sio.event
+async def connect(sid, environ, auth) : 
+    players[sid] = [] #future board
+    print(f"User {auth} connected with id {sid}.")
+
+@sio.event
+async def disconnect(sid) :
+    del players[sid]
+    print(f"User with id {sid} disconnected.")
 
 @sio.on("send_attack")
 async def send_attack(sid, data:dict):
