@@ -6,6 +6,9 @@ from .player import Player
 
 BOARD_SIZE = 10
 
+# A cell is None if empty, or (piece, segment_index) if a boat is on it.
+Cell = tuple[Pieces, int] | None
+
 
 class BattleShip:
     """Battleship game between two players.
@@ -20,9 +23,8 @@ class BattleShip:
         self._turn = 0
         self._current_player = random.choice([0, 1])
 
-        # Cell: False if empty, (piece, segment_index) if a boat is on it.
-        self._boards = [
-            [[False for _ in range(BOARD_SIZE)] for _ in range(BOARD_SIZE)]
+        self._boards: list[list[list[Cell]]] = [
+            [[None for _ in range(BOARD_SIZE)] for _ in range(BOARD_SIZE)]
             for _ in range(2)
         ]
         self._pieces: list[list[Pieces]] = [[], []]
@@ -116,7 +118,7 @@ class BattleShip:
         for cell_x, cell_y in cells:
             if not self._is_on_board(cell_x, cell_y):
                 raise ValueError("The boat goes outside of the board")
-            if self._boards[player][cell_y][cell_x]:
+            if self._boards[player][cell_y][cell_x] is not None:
                 raise ValueError("The boat overlaps another boat")
 
         for segment, (cell_x, cell_y) in enumerate(cells):
@@ -155,7 +157,7 @@ class BattleShip:
 
         self._shots[player].add((x, y))
         target = self._boards[1 - player][y][x]
-        if target:
+        if target is not None:
             piece, segment = target
             piece.hit(segment)
             result = "hit"
@@ -193,13 +195,14 @@ class BattleShip:
         enemy = 1 - player
 
         def my_cell(x: int, y: int) -> str:
+            has_boat = self._boards[player][y][x] is not None
             if (x, y) in self._shots[enemy]:
-                return "hit" if self._boards[player][y][x] else "miss"
-            return "ship" if self._boards[player][y][x] else "empty"
+                return "hit" if has_boat else "miss"
+            return "ship" if has_boat else "empty"
 
         def enemy_cell(x: int, y: int) -> str:
             if (x, y) in self._shots[player]:
-                return "hit" if self._boards[enemy][y][x] else "miss"
+                return "hit" if self._boards[enemy][y][x] is not None else "miss"
             return "empty"
 
         return {
