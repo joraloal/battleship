@@ -2,7 +2,7 @@ import random
 
 from .pieces import Pieces
 from .player import Player
-from .decorateur import ensure
+from .decorator import ensure
 
 class BattleShip:
     """Board of the battleship game.
