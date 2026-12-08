@@ -52,12 +52,18 @@ players = {}
 board_player1 = []
 board_player2 = []
 
-async def get_board(sid):
-    pass
+async def get_opponent_board(sid) -> list:
+    for sid,board in players.items():
+            if sid != sid:
+                 return board
 
-async def check_board(data:dict, board:list)->bool:
-    pass
+async def check_board(data:dict, board) -> bool:
+    x,y = data.get(x), data.get(y)
+    if isinstance(board[x][y], bool):
+         
 
+
+    
 @sio.event
 async def connect(sid, environ, auth) : 
     players[sid] = [] #future board
