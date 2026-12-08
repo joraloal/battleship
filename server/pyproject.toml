@@ -1,16 +1,18 @@
 [project]
-name = "battleship-server"
+name = "server"
 version = "0.1.0"
 description = "Add your description here"
-readme = "README.md"
 authors = [
-    { name = "Alexandre H.", email = "ahl@ledav.net" }
+    { name = "Alexandre H.", email = "ahl@ledav.net" },
+    { name = "Loïc D.", email = "" },
+    { name = "Jonathan D.", email = "" },
+    { name = "Raphaël M.", email = "" }
 ]
 requires-python = ">=3.15"
 dependencies = []
 
 [project.scripts]
-battleship-server = "battleship_server:main"
+start = "server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
