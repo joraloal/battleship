@@ -1,12 +1,13 @@
 from .decorator import ensure
 
 class Player:
-    """General informations about the player
+    """General information about the player.
     """
-
-    def __init__(self, name:str) -> None:
+    @ensure("name", str, "Need to be a string")
+    def __init__(self, name: str) -> None:
         self._name = name
 
+    # Get/Set
     @property
     def name(self) -> str:
         return self._name
