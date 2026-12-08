@@ -9,7 +9,10 @@ authors = [
     { name = "Raphaël M.", email = "" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "python-socketio>=5.19.0",
+    "uvicorn>=0.56.0",
+]
 
 [project.scripts]
 start = "server:main"
