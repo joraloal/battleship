@@ -11,21 +11,6 @@ app = socketio.ASGIApp(sio)
 players = {}
 battleShip = None
 
-
-async def get_opponent_board(sid) -> list:
-    if battleShip.player_1 == sid:
-        return battleShip.board_player_2
-    else:
-        return battleShip.board_player_1
-
-
-async def check_board(data:dict, board) -> bool:
-    x,y = data.get(x), data.get(y)
-    if isinstance(board[x][y], bool):
-         if board[x][y] == True:
-             pass
-
-
 @sio.event
 async def start_game(sid):
      global battleShip
