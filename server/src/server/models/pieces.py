@@ -1,11 +1,16 @@
 from .decorator import ensure
 
+
 class Pieces:
-    """Boat pieces with their size.
+    """Boat with its name and the state of each of its segments.
     """
-    def __init__(self, name:str, size:int) -> None:
+    @ensure("name", str, "Need to be a string")
+    @ensure("size", int, "Need to be an integer")
+    def __init__(self, name: str, size: int) -> None:
+        if size <= 0:
+            raise ValueError("Size must be positive")
         self._name = name
-        self._touched = [False for _ in range(size)]
+        self._hits = [False] * size
 
     # Get/Set
     @property
@@ -18,26 +23,32 @@ class Pieces:
         self._name = new_name
 
     @property
-    def touched(self) -> list:
-        return list(self._touched)
+    def size(self) -> int:
+        return len(self._hits)
 
-    @touched.setter
-    @ensure("new_touched", list, "Need to be a list")
-    def touched(self, new_touched: list) -> None:
-        self._touched = new_touched
+    @property
+    def hits(self) -> list[bool]:
+        return list(self._hits)
 
-    def is_dead(self) -> bool:
-        """Check if the boat is completely touched or not.
+    # Game logic
+    @ensure("index", int, "Need to be an integer")
+    def hit(self, index: int) -> None:
+        """Mark one segment of the boat as hit.
+
+        Args:
+            index (int): Index of the segment, from 0 to size - 1.
+
+        Raises:
+            IndexError: If the index is outside of the boat.
+        """
+        if not 0 <= index < self.size:
+            raise IndexError(f"Index {index} out of range for a boat of size {self.size}")
+        self._hits[index] = True
+
+    def is_sunk(self) -> bool:
+        """Check if every segment of the boat has been hit.
 
         Returns:
-            bool: True if no more touch needed.
+            bool: True if the boat is sunk.
         """
-        return all(self.touched)
-
-    def set_touched(self, index:int) -> None:
-        """Set the list touched to update the boat
-        """
-        if 0 <= index <= len(self._touched):
-            self._touched[index] = True
-        else:
-            raise IndexError("Index out of bounds")
+        return all(self._hits)

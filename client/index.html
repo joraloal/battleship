@@ -1,15 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <script src="script.js" type="module"></script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>test client</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>battle ship</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="./script.js" defer></script>
 </head>
 <body>
-    <input id="textInput"></input>
-    <button id="sendButton">Send</button>
-    <br>
-    <p id=serverMessage></p>
+
+  <main class="ship-box">
+    <h1>ships' available</h1>
+
+    <div id="shipsbuttons" class="ships-buttons">
+
+      <button
+        id="ship3x1"
+        class="ship-button"
+        style="--width: 3; --height: 1;"
+      >
+        ship 3 X 1
+      </button>
+
+      <button
+        id="ship5x1"
+        class="ship-button"
+        style="--width: 5; --height: 1;"
+      >
+        ship 5 X 1
+      </button>
+
+      <button
+        id="ship2x2"
+        class="ship-button"
+        style="--width: 2; --height: 2;"
+      >
+        ship 2 X 2
+      </button>
+
+      <button
+        id="ship6x1"
+        class="ship-button"
+        style="--width: 6; --height: 1;"
+      >
+        ship 6 X 1
+      </button>
+
+    </div>
+    <div><canvas id="grid">tempgrid</canvas></div>
+  </main>
+
 </body>
 </html>
