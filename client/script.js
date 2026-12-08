@@ -1,5 +1,7 @@
 let ShipSelected = null
-let ShipOrientRight = true
+let ShipSize = 0
+let initshipx = 0
+let initshipy = 0
 
 // call when server reset the ship the player has selected to place on the grid
 client.on("clearselectedShip",()=>{
@@ -7,8 +9,9 @@ client.on("clearselectedShip",()=>{
 })
 
 // when player select a ship type 
-function OnselectShip(shipID){
-    ShipSelected = shipID
+function OnselectShip(shipobject){
+    ShipSelected = shipobject.id
+    ShipSize = shipobject.width
     //just for testing purpose
     alert(shipID + " was clicked"); 
 
@@ -20,20 +23,31 @@ function OnGridClick(e){
     // if the player has ship type selected, it put it on the grid where his cursor is
     if (ShipSelected){
 
-        client.emit("send_TryPutShipOnGrid",{
-        x : e.offsetX,
-        y : e.offsetY,
-        OrientRight : ShipOrientRight
-        })
+        initshipx = e.offsetX
+        initshipy = e.offsetY
+
     }
 
 
 }
+function OnGridRelease(e){
 
+    // if the player has ship type selected, it put it on the grid where his cursor is
+    if (ShipSelected){
+
+        client.emit("send_TryPutShipOnGrid",{
+        initx : initshipx,
+        inity : initshipy,
+        endx : e.offsetX,
+        endy : e.offsetY,
+        size : ShipSize
+        })
+    }
+}
 //listen to ships type buttons, to check when player select a ship type
 document.getElementById("shipsbuttons").addEventListener("click", function(e) {
     if(e.target) {
-        OnselectShip(e.target.id);
+        OnselectShip(e.target);
     }
 
  });
@@ -52,3 +66,4 @@ document.getElementById("shipsbuttons").addEventListener("click", function(e) {
     });
     
 grid.onmousedown = OnGridClick
+grid.onmouseup = OnGridRelease
