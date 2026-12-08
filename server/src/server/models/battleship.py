@@ -93,14 +93,14 @@ class BattleShip:
             if not piece.is_dead():
                 flag = False
 
-        if not flag:
+        if flag:
             return self.player_1
 
         for piece in self._pieces_player_2:
             if not piece.is_dead():
                 flag = False
 
-        if not flag:
+        if flag:
             return self.player_2
 
         return False
