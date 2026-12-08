@@ -1,4 +1,4 @@
-from .decorateur import ensure
+from .decorator import ensure
 
 class Player:
     """General informations about the player
