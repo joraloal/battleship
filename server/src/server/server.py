@@ -1,5 +1,6 @@
 import uvicorn
 import socketio
+from .models import *
 
 
 sio = socketio.AsyncServer(
@@ -34,7 +35,7 @@ async def start_game(sid):
         players = []
         for id, auth in players.items():
              players.append(id)
-        battleShip = BattleShip(player_1=players[0],player_2=players[1])
+        battleShip = BattleShip(player_1=Player(players[0]),player_2=Player(players[1]))
 
 
 @sio.event
@@ -48,10 +49,6 @@ async def disconnect(sid) :
     del players[sid]
     print(f"User with id {sid} disconnected.")
 
-players = {}
-board_player1 = []
-board_player2 = []
-
 async def get_opponent_board(sid) -> list:
     for sid,board in players.items():
             if sid != sid:
@@ -59,20 +56,11 @@ async def get_opponent_board(sid) -> list:
 
 async def check_board(data:dict, board) -> bool:
     x,y = data.get(x), data.get(y)
-    if isinstance(board[x][y], bool):
+    if isinstance(board[x][y], Pieces):
+        return True
+    else:
+        return False
          
-
-
-    
-@sio.event
-async def connect(sid, environ, auth) : 
-    players[sid] = [] #future board
-    print(f"User {auth} connected with id {sid}.")
-
-@sio.event
-async def disconnect(sid) :
-    del players[sid]
-    print(f"User with id {sid} disconnected.")
 
 @sio.on("send_attack")
 async def send_attack(sid, data:dict):

@@ -12,6 +12,6 @@ class Player:
         return self._name
 
     @name.setter
-    @ensure("new_name", str, "Need to be a string")
+    @ensure("valeur", str, "Need to be a string")
     def name(self, valeur: str) -> None:
         self._name = valeur
